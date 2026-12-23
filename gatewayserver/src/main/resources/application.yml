@@ -1,0 +1,24 @@
+server:
+  port: 8072
+
+spring:
+  application:
+    name: "gatewayserver"
+  cloud:
+    gateway:
+      routes:
+        # Route for Accounts Service
+        - id: accounts
+          uri: http://localhost:8080
+          predicates:
+            - Path=/banking/accounts/**
+          filters:
+            - RewritePath=/banking/accounts/(?<segment>.*), /${segment}
+
+        # Route for Loans Service
+        - id: loans
+          uri: http://localhost:8090
+          predicates:
+            - Path=/banking/loans/**
+          filters:
+            - RewritePath=/banking/loans/(?<segment>.*), /${segment}
